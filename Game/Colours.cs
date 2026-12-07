@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using UnityEngine;
 
 namespace Reflash.Game
@@ -42,12 +43,12 @@ namespace Reflash.Game
         /// <summary>How vanilla spells a standard where a player reads it - "Very Low", not "VeryLow".</summary>
         internal static string StandardsName(string standards) => standards switch
         {
-            "VeryLow" => "Very Low",
-            "Low" => "Low",
-            "Moderate" => "Moderate",
-            "High" => "High",
-            "VeryHigh" => "Very High",
-            _ => "Standard",
+            "VeryLow" => L10n.T("Very Low"),
+            "Low" => L10n.T("Low"),
+            "Moderate" => L10n.T("Moderate"),
+            "High" => L10n.T("High"),
+            "VeryHigh" => L10n.T("Very High"),
+            _ => L10n.T("Standard"),
         };
 
         /// <summary>

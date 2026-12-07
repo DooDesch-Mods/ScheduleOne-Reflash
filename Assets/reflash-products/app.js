@@ -32,10 +32,10 @@ var folded = {};
 // In vanilla's own order, which is not alphabetical, and every one of them is shown whether or not the player has
 // discovered anything in it - an empty heading with "None" under it is how the app says what is still to come.
 var CATEGORIES = [
-  { key: 'Marijuana', label: 'Marijuana', cls: 'marijuana' },
-  { key: 'Methamphetamine', label: 'Methamphetamine', cls: 'meth' },
-  { key: 'Shrooms', label: 'Shrooms', cls: 'shrooms' },
-  { key: 'Cocaine', label: 'Cocaine', cls: 'cocaine' },
+  { key: 'Marijuana', label: function () { return t('Marijuana'); }, cls: 'marijuana' },
+  { key: 'Methamphetamine', label: function () { return t('Methamphetamine'); }, cls: 'meth' },
+  { key: 'Shrooms', label: function () { return t('Shrooms'); }, cls: 'shrooms' },
+  { key: 'Cocaine', label: function () { return t('Cocaine'); }, cls: 'cocaine' },
 ];
 
 function readList() {
@@ -65,7 +65,7 @@ function renderList() {
   listEl.replaceChildren();
   emptyEl.className = state.products.length ? 'empty' : 'empty on';
 
-  group('Favourites', 'favourites', state.products.filter(function (p) { return p.fav; }));
+  group(t('Favourites'), 'favourites', state.products.filter(function (p) { return p.fav; }));
 
   // One group per drug type, always, in the order the game made the products.
   var used = {};
@@ -75,13 +75,13 @@ function renderList() {
 
     for (var m = 0; m < members.length; m++) used[members[m].id] = true;
 
-    group(cat.label, cat.cls, members);
+    group(cat.label(), cat.cls, members);
   }
 
   // Anything whose type this page does not know about still has to appear - a silent omission would look like a
   // missing product rather than a missing category.
   var rest = state.products.filter(function (p) { return !used[p.id]; });
-  if (rest.length) group('Other', 'other', rest);
+  if (rest.length) group(t('Other'), 'other', rest);
 
   renderPager();
 }
@@ -109,7 +109,7 @@ function group(label, cls, products) {
   if (!open) return;
 
   if (!products.length) {
-    section.appendChild(text('cat-none', 'None'));
+    section.appendChild(text('cat-none', t('None')));
     return;
   }
 
@@ -121,7 +121,7 @@ function group(label, cls, products) {
 
   section.appendChild(tiles);
 
-  if (products.length > max) section.appendChild(text('cat-none', '+' + (products.length - max) + ' more'));
+  if (products.length > max) section.appendChild(text('cat-none', t('+{0} more', products.length - max)));
 }
 
 function picture(cls, src) {
@@ -206,7 +206,7 @@ function renderDetail() {
 
   body.appendChild(priceField());
   body.appendChild(saleRow());
-  body.appendChild(bullets('Effects', detail.properties));
+  body.appendChild(bullets(t('Effects'), detail.properties));
   body.appendChild(addictiveness());
 
   // Recipe(s): how this product is made, one line per recipe. Vanilla draws base + mixer + result as three icons;
@@ -215,7 +215,7 @@ function renderDetail() {
   if (detail.recipe && detail.recipe.length) {
     var field = document.createElement('div');
     field.className = 'field';
-    field.appendChild(text('field-label', detail.recipe.length > 1 ? 'Recipes' : 'Recipe'));
+    field.appendChild(text('field-label', detail.recipe.length > 1 ? t('Recipes') : t('Recipe')));
 
     for (var r = 0; r < detail.recipe.length; r++) field.appendChild(text('recipe', detail.recipe[r]));
     body.appendChild(field);
@@ -229,7 +229,7 @@ function priceField() {
   var row = document.createElement('div');
   row.className = 'price-row';
 
-  row.appendChild(text('field-label', 'Asking Price'));
+  row.appendChild(text('field-label', t('Asking Price')));
 
   var input = document.createElement('input');
   input.className = 'price-input';
@@ -241,7 +241,7 @@ function priceField() {
   });
   row.appendChild(input);
 
-  row.appendChild(text('suggested', 'Suggested: $' + detail.value));
+  row.appendChild(text('suggested', t('Suggested: ${0}', detail.value)));
   return row;
 }
 
@@ -267,7 +267,7 @@ function saleRow() {
   var row = document.createElement('div');
   row.className = 'sale-row';
 
-  row.appendChild(text('field-label', 'List For Sale?'));
+  row.appendChild(text('field-label', t('List For Sale?')));
 
   // A picture, not a letter: the game's text atlases carry Latin-1 and have no check mark, and a 'Y' is visibly
   // not what vanilla draws.
@@ -296,7 +296,7 @@ function bullets(label, values) {
   list.className = 'chiplist';
 
   if (!values || !values.length) {
-    list.appendChild(text('prop none', 'None'));
+    list.appendChild(text('prop none', t('None')));
   } else {
     // Each effect in its own colour, which is the game's, not a guess - vanilla writes the name in the effect's
     // LabelColor and the mod sends that colour along with the name.
@@ -316,7 +316,7 @@ function bullets(label, values) {
 function addictiveness() {
   var field = document.createElement('div');
   field.className = 'field';
-  field.appendChild(text('field-label', 'Addictiveness'));
+  field.appendChild(text('field-label', t('Addictiveness')));
 
   var bar = document.createElement('div');
   bar.className = 'bar';
@@ -385,6 +385,9 @@ s1.on('reflash-products.changed', function () {
   readDetail();
   render();
 });
+
+// Everything the page writes from script is drawn again in the new language.
+window.addEventListener('languagechange', render);
 
 readList();
 render();

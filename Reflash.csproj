@@ -51,6 +51,11 @@
     <Compile Remove="Workspace/**/*.cs" />
   </ItemGroup>
 
+  <!-- Shared gettext-style localization (DooDesch.Localization.L10n) for the C# text. MUST come after the Workspace
+       Remove so CI keeps the linked file. -->
+  <Import Project="$(MSBuildThisFileDirectory)../Workspace/build/L10n.props" Condition="Exists('$(MSBuildThisFileDirectory)../Workspace/build/L10n.props')" />
+  <Import Project="$(MSBuildThisFileDirectory)Workspace/build/L10n.props" Condition="Exists('$(MSBuildThisFileDirectory)Workspace/build/L10n.props')" />
+
   <!-- Generates DooDesch.ModVersion.Current from this project's own version property, so MelonInfo carries the
        released version and cannot drift out of it. MUST come after the Workspace Remove so CI keeps the file. -->
   <Import Project="$(MSBuildThisFileDirectory)../Workspace/build/ModVersion.props" Condition="Exists('$(MSBuildThisFileDirectory)../Workspace/build/ModVersion.props')" />
@@ -160,6 +165,32 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Assets/reflash-connect/*" Exclude="Assets/**/preview.html;Assets/**/s1-mock.js">
       <LogicalName>Reflash.Assets.reflash-connect.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <!-- Page translations. Sideload reads Localization/<code>.json from the bundle, so each file keeps that path
+         inside its app prefix. -->
+    <EmbeddedResource Include="Assets/reflash-journal/Localization/*.json">
+      <LogicalName>Reflash.Assets.reflash-journal.Localization.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets/reflash-messages/Localization/*.json">
+      <LogicalName>Reflash.Assets.reflash-messages.Localization.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets/reflash-delivery/Localization/*.json">
+      <LogicalName>Reflash.Assets.reflash-delivery.Localization.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets/reflash-products/Localization/*.json">
+      <LogicalName>Reflash.Assets.reflash-products.Localization.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets/reflash-contacts/Localization/*.json">
+      <LogicalName>Reflash.Assets.reflash-contacts.Localization.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets/reflash-dealers/Localization/*.json">
+      <LogicalName>Reflash.Assets.reflash-dealers.Localization.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets/reflash-map/Localization/*.json">
+      <LogicalName>Reflash.Assets.reflash-map.Localization.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets/reflash-connect/Localization/*.json">
+      <LogicalName>Reflash.Assets.reflash-connect.Localization.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
     <!-- The companion shell: the page a real phone loads, plus the two files injected into every app bundle so the
          SAME bundle runs in a browser. Embedded rather than written to disk - nothing to install, and nothing a

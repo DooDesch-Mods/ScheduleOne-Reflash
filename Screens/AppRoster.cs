@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using Reflash.Game;
 using Reflash.Wire;
 
@@ -26,13 +27,13 @@ namespace Reflash.Screens
         /// that name from the icon they pressed.</summary>
         internal static string TitleOf(VanillaApp app) => app switch
         {
-            VanillaApp.Messages => "Messages",
-            VanillaApp.Map => "Map",
-            VanillaApp.Delivery => "Deliveries",
-            VanillaApp.ProductManager => "Products",
-            VanillaApp.Contacts => "Contacts",
-            VanillaApp.DealerManagement => "Dealers",
-            VanillaApp.Journal => "Journal",
+            VanillaApp.Messages => L10n.T("Messages"),
+            VanillaApp.Map => L10n.T("Map"),
+            VanillaApp.Delivery => L10n.T("Deliveries"),
+            VanillaApp.ProductManager => L10n.T("Products"),
+            VanillaApp.Contacts => L10n.T("Contacts"),
+            VanillaApp.DealerManagement => L10n.T("Dealers"),
+            VanillaApp.Journal => L10n.T("Journal"),
             _ => "App",
         };
 

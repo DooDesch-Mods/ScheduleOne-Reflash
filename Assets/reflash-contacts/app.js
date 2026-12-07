@@ -228,7 +228,7 @@ function node(p) {
 
     var word = document.createElement('div');
     word.className = 'role-label ' + role;
-    word.textContent = role === 'supplier' ? 'SUPPLIER' : 'DEALER';
+    word.textContent = role === 'supplier' ? t('SUPPLIER') : t('DEALER');
     el.appendChild(word);
 
     // The coloured disc covers the node's own backing, so the backing goes back on top of it: vanilla's 90-unit
@@ -305,7 +305,7 @@ function renderDetail() {
   detailEl.replaceChildren();
 
   if (!detail) {
-    detailEl.appendChild(text('d-empty', 'Select a contact'));
+    detailEl.appendChild(text('d-empty', t('Select a contact')));
     return;
   }
 
@@ -322,14 +322,14 @@ function renderDetail() {
   if (known) {
     // c.rel is ALREADY 0..1 - the contact view normalises it, unlike a graph node, which carries the raw 0..5.
     // Dividing again put every relationship at a fifth of where it stands.
-    scaleBand('Relationship', c.rel || 0, c.relLabel, relColour(c.rel || 0));
-    rampBand('Addiction', (detail.addiction || 0) / 100, detail.addiction + '%');
+    scaleBand(t('Relationship'), c.rel || 0, c.relLabel, relColour(c.rel || 0));
+    rampBand(t('Addiction'), (detail.addiction || 0) / 100, detail.addiction + '%');
   }
 
   if (detail.standards) {
     var block = document.createElement('div');
     block.className = 'd-block';
-    block.appendChild(text('d-head', 'Standards'));
+    block.appendChild(text('d-head', t('Standards')));
 
     var row = document.createElement('div');
     row.className = 'd-star';
@@ -348,13 +348,13 @@ function renderDetail() {
     detailEl.appendChild(block);
   }
 
-  lines('Favourite Effects', detail.properties, 'None');
-  if (known) lines('Most Purchased Product|(Weekly)', detail.purchases, 'No recent purchases');
+  lines(t('Favourite Effects'), detail.properties, t('None'));
+  if (known) lines(t('Most Purchased Product|(Weekly)'), detail.purchases, t('No recent purchases'));
 
   if (known) {
     var spent = document.createElement('div');
     spent.className = 'd-block';
-    spent.appendChild(heading('Total Spent|(Weekly)'));
+    spent.appendChild(heading(t('Total Spent|(Weekly)')));
     spent.appendChild(text('d-line d-cash', money(detail.spent)));
     detailEl.appendChild(spent);
   }
@@ -362,13 +362,13 @@ function renderDetail() {
   if (detail.debt) {
     var debt = document.createElement('div');
     debt.className = 'd-block';
-    debt.appendChild(heading('Debt'));
+    debt.appendChild(heading(t('Debt')));
     debt.appendChild(text('d-line d-cash', money(detail.debt)));
     detailEl.appendChild(debt);
   }
 
   if (detail.poi) {
-    var button = text('d-map', 'Show on map');
+    var button = text('d-map', t('Show on map'));
     button.addEventListener('click', showOnMap);
     detailEl.appendChild(button);
   }
@@ -525,10 +525,10 @@ function lines(title, values, empty) {
 }
 
 function kindWord(kind) {
-  if (kind === 'dealer') return 'Dealer';
-  if (kind === 'supplier') return 'Supplier';
-  if (kind === 'customer') return 'Customer';
-  return 'Contact';
+  if (kind === 'dealer') return t('Dealer');
+  if (kind === 'supplier') return t('Supplier');
+  if (kind === 'customer') return t('Customer');
+  return t('Contact');
 }
 
 function showOnMap() {
@@ -803,6 +803,9 @@ s1.on('reflash-contacts.changed', function () {
 
   if (wasEmpty && graph.nodes.length) home();
 });
+
+// Everything the page writes from script is drawn again in the new language.
+window.addEventListener('languagechange', function () { renderGraph(); renderDetail(); });
 
 buildGrid();
 readRegions();

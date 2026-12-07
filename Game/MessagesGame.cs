@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using Reflash.Wire;
 using Il2CppScheduleOne.DevUtilities;
 using Il2CppScheduleOne.Economy;
@@ -109,7 +110,7 @@ namespace Reflash.Game
                 var view = new ThreadView
                 {
                     Id = who._npcId,
-                    Name = c.IsSenderKnown ? Text.Clean(c.ContactName) : "Unknown",
+                    Name = c.IsSenderKnown ? Text.Clean(c.ContactName) : L10n.T("Unknown"),
                     Known = c.IsSenderKnown,
                     Unread = !c.Read,
                     Preview = LastText(c),
@@ -218,7 +219,7 @@ namespace Reflash.Game
             var view = new ThreadDetailView
             {
                 Id = npcId,
-                Name = c.IsSenderKnown ? Text.Clean(c.ContactName) : "Unknown",
+                Name = c.IsSenderKnown ? Text.Clean(c.ContactName) : L10n.T("Unknown"),
                 Known = c.IsSenderKnown,
                 HasFace = _faces.Has(npcId),
             };
@@ -305,7 +306,7 @@ namespace Reflash.Game
             var customer = npc.GetComponent<Customer>();
             if (customer != null && customer.CustomerData != null)
             {
-                view.InfoLabel = "Standards";
+                view.InfoLabel = L10n.T("Standards");
                 view.InfoValue = Text.Clean(customer.CustomerData.Standards.ToString());
                 view.StandardsColour = StandardsColour(customer.CustomerData.Standards.ToString());
                 return;
@@ -316,7 +317,7 @@ namespace Reflash.Game
             var supplier = npc.GetComponent<Supplier>();
             if (supplier != null)
             {
-                view.InfoLabel = "Debt";
+                view.InfoLabel = L10n.T("Debt");
                 view.Debt = (int)Math.Round(supplier.Debt);
                 view.InfoValue = Money.Format(supplier.Debt);
             }
@@ -558,7 +559,7 @@ namespace Reflash.Game
                     Price = (int)Math.Round(listing.Price),
                     HasIcon = _icons.Has(item.ID),
                     Locked = !unlocked,
-                    LockText = unlocked ? "" : "Unlocks at " + item.RequiredRank.ToString(),
+                    LockText = unlocked ? "" : L10n.T("Unlocks at {0}", item.RequiredRank.ToString()),
                 });
             }
 
@@ -616,7 +617,7 @@ namespace Reflash.Game
 
                 view.Windows.Add(new DealSlotView
                 {
-                    Name = Spaced(window.ToString()),
+                    Name = WindowName(window.ToString()),
                     Span = Oclock(info.StartTime) + "-" + Oclock(info.EndTime),
                     Choosable = ends - today > 120,
                 });
@@ -640,6 +641,16 @@ namespace Reflash.Game
 
             return shown + half;
         }
+
+        /// <summary>The deal window's name on the dial. The enum name is the ID; the words are translated here.</summary>
+        private static string WindowName(string id) => id switch
+        {
+            "Morning" => L10n.T("Morning"),
+            "Afternoon" => L10n.T("Afternoon"),
+            "Night" => L10n.T("Night"),
+            "LateNight" => L10n.T("Late Night"),
+            _ => Spaced(id),
+        };
 
         /// <summary>"LateNight" is one word in the enum and two on the screen.</summary>
         private static string Spaced(string name)

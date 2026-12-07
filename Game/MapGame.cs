@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using Reflash.Wire;
 using Il2CppScheduleOne.DevUtilities;
 using Il2CppScheduleOne.Economy;
@@ -424,7 +425,7 @@ namespace Reflash.Game
             Transform facing = local.PoI != null ? local.PoI.transform : local.transform;
             float heading = Vector3.SignedAngle(facing.forward, Vector3.forward, Vector3.up);
 
-            return new PoiView { Id = "player", Label = "You", Kind = "player", X = x, Y = y, Heading = heading };
+            return new PoiView { Id = "player", Label = L10n.T("You"), Kind = "player", X = x, Y = y, Heading = heading };
         }
 
         public List<RegionView> Regions()
