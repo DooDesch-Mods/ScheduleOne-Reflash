@@ -335,8 +335,8 @@ namespace Reflash.Game
             }
 
             // The prefab sets its own fade range over the field defaults, so it is read rather than assumed.
-            LabelsFrom = app.LabelScrollMin;
-            LabelsFull = app.LabelScrollMax;
+            LabelsFrom = GameVersion.MapLabelScroll(app, "LabelScrollMin");
+            LabelsFull = GameVersion.MapLabelScroll(app, "LabelScrollMax");
 
             RectTransform content = app.ContentRect;
             Rect area = content.rect;
