@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using Reflash.Companion;
 using Reflash.Hijack;
 using Reflash.Wire;
@@ -41,7 +42,7 @@ namespace Reflash.Screens
                 return;
             }
 
-            _handle.Notify(request.Name + " wants to connect", "Allow it in Connect.", 20f);
+            _handle.Notify(L10n.T("{0} wants to connect", request.Name), L10n.T("Allow it in Connect."), 20f);
             Core.Log.Msg($"'{request.Name}' request sent as a phone notification.");
         }
 

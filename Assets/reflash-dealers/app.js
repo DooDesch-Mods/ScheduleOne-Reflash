@@ -57,7 +57,7 @@ function render() {
   bodyEl.appendChild(dropdown(d));
   bodyEl.appendChild(details(d));
   bodyEl.appendChild(inventory());
-  bodyEl.appendChild(div('customer-title', 'Assigned Customers (' + d.customers + '/' + d.limit + ')'));
+  bodyEl.appendChild(div('customer-title', t('Assigned Customers ({0}/{1})', d.customers, d.limit)));
   bodyEl.appendChild(customers(d));
 }
 
@@ -102,8 +102,8 @@ function choose(e) {
 
 function details(d) {
   var row = div('details');
-  row.appendChild(figure('Cash', money(d.cash), 'cash'));
-  row.appendChild(figure('Cut', d.cut + '%', 'cut'));
+  row.appendChild(figure(t('Cash'), money(d.cash), 'cash'));
+  row.appendChild(figure(t('Cut'), d.cut + '%', 'cut'));
   return row;
 }
 
@@ -127,7 +127,7 @@ function inventory() {
   var items = detail.inventory || [];
 
   if (!items.length) {
-    box.appendChild(div('no-items', 'No Items in inventory'));
+    box.appendChild(div('no-items', t('No Items in inventory')));
     return box;
   }
 
@@ -158,7 +158,7 @@ function customers(d) {
   if (d.customers < d.limit) {
     if (picking) list.appendChild(picker());
     else {
-      var assign = div('block assign', 'Assign Customer');
+      var assign = div('block assign', t('Assign Customer'));
       assign.addEventListener('click', function () { picking = true; readCandidates(); render(); });
       list.appendChild(assign);
     }
@@ -190,7 +190,7 @@ function picker() {
   var wrap = div('picker');
 
   if (!candidates.length) {
-    wrap.appendChild(div('block assign faded', 'No customers to assign'));
+    wrap.appendChild(div('block assign faded', t('No customers to assign')));
     return wrap;
   }
 
@@ -284,6 +284,9 @@ s1.on('reflash-dealers.changed', function () {
   if (picking) readCandidates();
   render();
 });
+
+// Everything the page writes from script is drawn again in the new language.
+window.addEventListener('languagechange', render);
 
 readList();
 readDetail();

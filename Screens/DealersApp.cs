@@ -80,7 +80,7 @@ namespace Reflash.Screens
                     .Add("name", c.Name)
                     .Add("region", c.Region)
                     .Add("rel", c.Relationship)
-                    .Add("relLabel", c.RelationshipLabel)
+                    .Add("relLabel", Reflash.Game.ContactsGraph.CategoryName(c.RelationshipLabel))
                     .Add("standards", c.StandardsColour)
                     .Add("face", c.HasFace));
 

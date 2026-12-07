@@ -82,7 +82,7 @@ namespace Reflash.Screens
                     .Add("x", n.X)
                     .Add("y", n.Y)
                     .Add("rel", n.Relationship)
-                    .Add("relLabel", n.RelationshipLabel)
+                    .Add("relLabel", Reflash.Game.ContactsGraph.CategoryName(n.RelationshipLabel))
                     .Add("relColour", n.RelationshipColour)
                     .Add("addiction", n.Addiction)
                     .Add("unlocked", n.Unlocked)
@@ -116,7 +116,7 @@ namespace Reflash.Screens
             .Add("kind", c.Kind)
             .Add("region", c.Region)
             .Add("rel", c.Relationship)
-            .Add("relLabel", c.RelationshipLabel)
+            .Add("relLabel", Reflash.Game.ContactsGraph.CategoryName(c.RelationshipLabel))
             .Add("unlocked", c.Unlocked);
 
         private string ContactJson(string npcId)

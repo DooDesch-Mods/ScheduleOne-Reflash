@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using Reflash.Wire;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Il2CppScheduleOne.Economy;
@@ -350,6 +351,16 @@ namespace Reflash.Game
             if (delta >= 1f) return "Unfriendly";
             return "Hostile";
         }
+
+        /// <summary>The band name as the player reads it. <see cref="CategoryOf"/> stays the ID.</summary>
+        internal static string CategoryName(string category) => category switch
+        {
+            "Loyal" => L10n.T("Loyal"),
+            "Friendly" => L10n.T("Friendly"),
+            "Neutral" => L10n.T("Neutral"),
+            "Unfriendly" => L10n.T("Unfriendly"),
+            _ => L10n.T("Hostile"),
+        };
 
         internal static string CategoryColour(string category) => category switch
         {

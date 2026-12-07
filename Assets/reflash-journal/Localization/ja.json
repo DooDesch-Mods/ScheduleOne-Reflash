@@ -1,0 +1,14 @@
+{
+  "Journal": "ジャーナル",
+  "Hover a task to view details": "タスクにカーソルを合わせると詳細を表示します",
+  "Tap a task to view details": "タスクをタップすると詳細を表示します",
+  "Expires in {0}": "{0} で期限切れ",
+  "Tasks": "タスク",
+  "Completed": "完了",
+  "Failed": "失敗",
+  "Active": "進行中",
+  "Map": "地図",
+  "Not on map": "地図にありません",
+  "Nothing to do for now...": "今は何もすることがありません...",
+  "Task Details": "タスクの詳細"
+}

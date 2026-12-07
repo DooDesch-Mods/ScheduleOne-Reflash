@@ -58,7 +58,7 @@ function render() {
 }
 
 function renderShops() {
-  if (!shops.shops.length) { bodyEl.appendChild(text('empty', 'No shops deliver yet.')); return; }
+  if (!shops.shops.length) { bodyEl.appendChild(text('empty', t('No shops deliver yet.'))); return; }
 
   // Two cards to a row, so they live in a wrapping strip of their own rather than straight in the scroll box.
   var grid = document.createElement('div');
@@ -102,7 +102,7 @@ function shopCard(shop) {
 
   var desc = document.createElement('div');
   desc.className = 'shop-desc';
-  desc.textContent = shop.desc || (shop.listings.length + ' items');
+  desc.textContent = shop.desc || t('{0} items', shop.listings.length);
   textBox.appendChild(desc);
 
 
@@ -135,7 +135,7 @@ function renderListings() {
 
   var back = document.createElement('button');
   back.className = 'back-btn';
-  back.textContent = '< Back';
+  back.textContent = t('< Back');
   back.addEventListener('click', function () { openShop = null; render(); });
   head.appendChild(back);
 
@@ -234,19 +234,19 @@ function summary(shop) {
   var panel = document.createElement('div');
   panel.className = 'summary';
 
-  panel.appendChild(chooser(shop, 'Destination', shop.destinations, shop.destination, 'dest'));
-  panel.appendChild(chooser(shop, 'Loading Dock', shop.docks, shop.dock, 'dock'));
+  panel.appendChild(chooser(shop, t('Destination'), shop.destinations, shop.destination, 'dest'));
+  panel.appendChild(chooser(shop, t('Loading Dock'), shop.docks, shop.dock, 'dock'));
 
-  panel.appendChild(sum('Item Total', shop.itemTotal || '$0'));
-  panel.appendChild(sum('Delivery Fee', shop.fee || '$0'));
-  panel.appendChild(sum('Order Total', shop.orderTotal || '$0'));
-  panel.appendChild(sum('Delivery Time', shop.time || '-', true));
+  panel.appendChild(sum(t('Item Total'), shop.itemTotal || '$0'));
+  panel.appendChild(sum(t('Delivery Fee'), shop.fee || '$0'));
+  panel.appendChild(sum(t('Order Total'), shop.orderTotal || '$0'));
+  panel.appendChild(sum(t('Delivery Time'), shop.time || '-', true));
 
   if (shop.note) panel.appendChild(text('sum-note', shop.note));
 
   var order = document.createElement('button');
   order.className = 'order' + (shop.canOrder ? '' : ' off');
-  order.textContent = 'Place Order';
+  order.textContent = t('Place Order');
   order.addEventListener('click', submit);
   panel.appendChild(order);
 
@@ -331,11 +331,11 @@ function renderBasket() {
 
   // "at least", because the game adds a delivery fee this page deliberately does not predict - that formula
   // belongs to the game and reproducing it here would go stale in a balance patch.
-  basketEl.appendChild(text('basket-text', count + ' items, at least $' + total));
+  basketEl.appendChild(text('basket-text', t('{0} items, at least ${1}', count, total)));
 
   var order = document.createElement('button');
   order.className = 'order';
-  order.textContent = 'Order';
+  order.textContent = t('Order');
   order.addEventListener('click', submit);
   basketEl.appendChild(order);
 }
@@ -355,9 +355,9 @@ function submit() {
     tab = 'active';
     setTabs();
   } else if (reply === 'err:refused') {
-    note = 'Order refused: not enough cash or no free loading dock.';
+    note = t('Order refused: not enough cash or no free loading dock.');
   } else {
-    note = 'Order failed.';
+    note = t('Order failed.');
   }
 
   refresh();
@@ -365,7 +365,7 @@ function submit() {
 
 function renderDeliveries() {
   if (!deliveries.length) {
-    bodyEl.appendChild(text('empty cards-empty', tab === 'active' ? 'There are no active deliveries' : 'There are no past deliveries'));
+    bodyEl.appendChild(text('empty cards-empty', tab === 'active' ? t('There are no active deliveries') : t('There are no past deliveries')));
     return;
   }
 
@@ -406,7 +406,7 @@ function renderDeliveries() {
     if (tab === 'history' && d.shopId) {
       var again = document.createElement('button');
       again.className = 'card-again' + (d.canReorder ? '' : ' off');
-      again.appendChild(text('card-again-word', 'Reorder'));
+      again.appendChild(text('card-again-word', t('Reorder')));
       var price = text('card-again-price', money(d.total));
       if (d.priceColour) price.setAttribute('style', 'color:' + d.priceColour);
       again.appendChild(price);
@@ -475,9 +475,9 @@ function reorderClicked(e) {
   // The same words the order path uses, so a refusal reads the same wherever it came from.
   // Vanilla says nothing on success either; the order shows up under Active Orders.
   if (answer === 'ok') note = '';
-  else if (answer === 'err:refused') note = 'Order refused: not enough cash or no free loading dock.';
-  else if (answer === 'err:notfound') note = 'Shop not unlocked yet.';
-  else note = 'Order failed.';
+  else if (answer === 'err:refused') note = t('Order refused: not enough cash or no free loading dock.');
+  else if (answer === 'err:notfound') note = t('Shop not unlocked yet.');
+  else note = t('Order failed.');
 
   refresh();
 }
@@ -513,7 +513,7 @@ function text(cls, value) {
 }
 
 var tabs = document.querySelectorAll('.tab');
-for (var t = 0; t < tabs.length; t++) tabs[t].addEventListener('click', pickTab);
+for (var ti = 0; ti < tabs.length; ti++) tabs[ti].addEventListener('click', pickTab);
 
 function pickTab(e) {
   tab = e.currentTarget.getAttribute('data-tab');
@@ -540,5 +540,8 @@ document.addEventListener('back', function (e) {
 });
 
 s1.on('reflash-delivery.changed', refresh);
+
+// Everything the page writes from script is drawn again in the new language.
+window.addEventListener('languagechange', render);
 
 refresh();

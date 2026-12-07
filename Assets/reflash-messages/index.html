@@ -9,7 +9,7 @@
 
   <!-- ---- the list ---------------------------------------------------------------------------------------- -->
   <section class="list" id="list">
-    <header class="list-head">Messages</header>
+    <header class="list-head" data-l10n>Messages</header>
     <div class="rows" id="rows"></div>
   </section>
 
@@ -30,7 +30,7 @@
       </div>
 
       <div class="debt" id="head-debt">
-        <div class="debt-label">Debt</div>
+        <div class="debt-label" data-l10n>Debt</div>
         <div class="debt-value" id="head-debt-value"></div>
       </div>
     </header>
@@ -43,7 +43,7 @@
     <!-- A supplier's way in. Hidden for anyone with nothing to say. -->
     <div class="compose-bar">
       <button class="compose" id="compose">
-        <span class="compose-text">Send Message</span>
+        <span class="compose-text" data-l10n>Send Message</span>
         <img class="icon" src="icon-pencil.png" alt="">
       </button>
     </div>
@@ -51,19 +51,19 @@
 
   <!-- The sheet "Send Message" opens. A screen of its own in vanilla, not a popup over the text. -->
   <section class="sheet" id="sheet">
-    <div class="sheet-title">Send Message</div>
+    <div class="sheet-title" data-l10n>Send Message</div>
     <div class="sheet-list" id="sheet-list"></div>
-    <button class="sheet-cancel" id="sheet-cancel">Cancel</button>
+    <button class="sheet-cancel" id="sheet-cancel" data-l10n>Cancel</button>
   </section>
 
   <!-- ---- the counter-offer ------------------------------------------------------------------------------- -->
   <div class="veil counter" id="veil-counter">
     <section class="card counter">
-      <div class="card-title">Counter-offer</div>
+      <div class="card-title" data-l10n>Counter-offer</div>
       <button class="card-close" id="counter-close"><img src="icon-close.png" alt=""></button>
 
       <div class="co-group">
-        <div class="co-label">Customer Receives</div>
+        <div class="co-label" data-l10n>Customer Receives</div>
 
         <!-- A div, not a button: the picker's own buttons sit on top of it, and the page must not read a press on
              them as a press on the product. -->
@@ -80,7 +80,7 @@
       </div>
 
       <div class="co-group">
-        <div class="co-label">You Receive</div>
+        <div class="co-label" data-l10n>You Receive</div>
         <div class="co-money" id="co-money">
           <button class="money-step w1" data-d="-1">-1</button>
           <button class="money-step w2" data-d="-10">-10</button>
@@ -93,17 +93,17 @@
         <div class="co-fair" id="co-fair"></div>
       </div>
 
-      <button class="co-send" id="co-send">Send</button>
+      <button class="co-send" id="co-send" data-l10n>Send</button>
 
       <!-- The picker drops from under the product box, as wide as it. It is the card's last child so it is drawn
            over the amount row rather than under it. -->
       <div class="picker" id="picker">
-        <div class="picker-search" id="picker-search">Search products...</div>
+        <div class="picker-search" id="picker-search" data-l10n>Search products...</div>
         <div class="picker-grid" id="picker-grid"></div>
         <div class="picker-foot">
-          <button class="turn" id="page-prev">Previous</button>
+          <button class="turn" id="page-prev" data-l10n>Previous</button>
           <span class="page" id="page-label"></span>
-          <button class="turn" id="page-next">Next</button>
+          <button class="turn" id="page-next" data-l10n>Next</button>
         </div>
       </div>
     </section>
@@ -115,11 +115,11 @@
        below is that prefab divided by 1.6375. -->
   <div class="veil deal" id="veil-deal">
     <section class="card deal">
-      <div class="dw-title">Select Deal Time</div>
+      <div class="dw-title" data-l10n>Select Deal Time</div>
       <button class="card-close" id="deal-close"><img src="icon-close.png" alt=""></button>
-      <div class="dw-sub">You can complete the deal any time within the window</div>
+      <div class="dw-sub" data-l10n>You can complete the deal any time within the window</div>
 
-      <div class="dw-now">Current Time</div>
+      <div class="dw-now" data-l10n>Current Time</div>
       <div class="dw-now-value" id="deal-now"></div>
 
       <div class="dw-wheel" id="deal-wheel">
@@ -141,13 +141,13 @@
       <div class="order-panel" id="order-panel"></div>
 
       <div class="order-sums">
-        <div class="sum"><span class="k">Order Total</span><span class="v" id="sum-total"></span></div>
-        <div class="sum"><span class="k">Order Limit</span><span class="v" id="sum-limit"></span></div>
-        <div class="sum"><span class="k">Debt</span><span class="v" id="sum-debt"></span></div>
-        <div class="sum"><span class="k">Item Limit</span><span class="v plain" id="sum-items"></span></div>
+        <div class="sum"><span class="k" data-l10n>Order Total</span><span class="v" id="sum-total"></span></div>
+        <div class="sum"><span class="k" data-l10n>Order Limit</span><span class="v" id="sum-limit"></span></div>
+        <div class="sum"><span class="k" data-l10n>Debt</span><span class="v" id="sum-debt"></span></div>
+        <div class="sum"><span class="k" data-l10n>Item Limit</span><span class="v plain" id="sum-items"></span></div>
       </div>
 
-      <button class="order-send" id="order-send">Place Order</button>
+      <button class="order-send" id="order-send" data-l10n>Place Order</button>
     </section>
   </div>
 

@@ -71,7 +71,7 @@ function renderList() {
   rowsEl.replaceChildren();
 
   if (!list.threads.length) {
-    rowsEl.appendChild(text('list-empty', 'No messages.'));
+    rowsEl.appendChild(text('list-empty', t('No messages.')));
     return;
   }
 
@@ -331,7 +331,7 @@ function renderCounter() {
   // The fair price follows the amount, so it is recomputed here rather than taken from what the game said when
   // the window opened.
   var unit = c.quantity > 0 ? c.fair / c.quantity : c.fair;
-  document.getElementById('co-fair').textContent = 'Fair price: $' + Math.round(unit * draft.quantity);
+  document.getElementById('co-fair').textContent = t('Fair price: ${0}', Math.round(unit * draft.quantity));
 
   renderPicker(c);
 }
@@ -367,7 +367,7 @@ function renderPicker(c) {
   }
 
   document.getElementById('page-label').textContent = (picker.page + 1) + ' / ' + pages;
-  document.getElementById('picker-search').textContent = picker.term || 'Search products...';
+  document.getElementById('picker-search').textContent = picker.term || t('Search products...');
 }
 
 function pickClicked(e) {
@@ -681,6 +681,9 @@ function refresh() {
 }
 
 s1.on('reflash-messages.changed', refresh);
+
+// Everything the page writes from script is drawn again in the new language.
+window.addEventListener('languagechange', refresh);
 
 // ---- helpers ---------------------------------------------------------------------------------------------------
 

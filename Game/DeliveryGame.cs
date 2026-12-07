@@ -1,4 +1,5 @@
 using System.Linq;
+using DooDesch.Localization;
 using Reflash.Wire;
 using Il2CppScheduleOne.Delivery;
 using Il2CppScheduleOne.DevUtilities;
@@ -149,7 +150,7 @@ namespace Reflash.Game
                     Id = d.DeliveryID,
                     Shop = ShopDisplayName(shop, shopKey),
                     Destination = d.Destination != null ? Text.Clean(d.Destination.PropertyName) : PropertyNamed(d.DestinationCode),
-                    Dock = "Loading Dock " + (d.LoadingDockIndex + 1),
+                    Dock = L10n.T("Loading Dock {0}", d.LoadingDockIndex + 1),
                     ShopId = shop == null ? "" : ShopId(shop),
                     ShopColour = ColourOf(look?._shopTextColorFont, shopKey),
                     Description = DescriptionOf(shop),
@@ -158,17 +159,17 @@ namespace Reflash.Game
                 // Vanilla's DeliveryStatusDisplay.RefreshStatus, word for word.
                 if (d.Status == EDeliveryStatus.InTransit)
                 {
-                    view.Status = d.TimeUntilArrival / 60 + "h " + d.TimeUntilArrival % 60 + "m";
+                    view.Status = L10n.T("{0}h {1}m", d.TimeUntilArrival / 60, d.TimeUntilArrival % 60);
                     if (look != null) view.StatusColour = Hex(look.StatusColor_Transit);
                 }
                 else if (d.Status == EDeliveryStatus.Waiting)
                 {
-                    view.Status = "Waiting";
+                    view.Status = L10n.T("Waiting");
                     if (look != null) view.StatusColour = Hex(look.StatusColor_Waiting);
                 }
                 else if (d.Status == EDeliveryStatus.Arrived)
                 {
-                    view.Status = "Arrived";
+                    view.Status = L10n.T("Arrived");
                     if (look != null) view.StatusColour = Hex(look.StatusColor_Arrived);
                 }
 
@@ -213,8 +214,8 @@ namespace Reflash.Game
                     Id = r.DeliveryID,
                     Shop = ShopDisplayName(shop, shopKey),
                     Destination = PropertyNamed(r.DestinationCode),
-                    Dock = "Loading Dock " + (r.LoadingDockIndex + 1),
-                    Status = "Delivered",
+                    Dock = L10n.T("Loading Dock {0}", r.LoadingDockIndex + 1),
+                    Status = L10n.T("Delivered"),
                     ShopId = shop == null ? "" : ShopId(shop),
                     ShopColour = ColourOf(look?._shopTextColorFont, shopKey),
                     Description = DescriptionOf(shop),
@@ -335,7 +336,7 @@ namespace Reflash.Game
             {
                 if (i == MaxItemsShown - 1 && count > MaxItemsShown)
                 {
-                    view.Items.Add(new DeliveryItemView { Name = "+" + (count - i) + " more..." });
+                    view.Items.Add(new DeliveryItemView { Name = L10n.T("+{0} more...", count - i) });
                     break;
                 }
 

@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using MelonLoader;
 using Reflash.Companion;
 using Reflash.Hijack;
@@ -116,7 +117,7 @@ namespace Reflash
         private void StartCompanion()
         {
             AppHandle connect = Apps
-                .Register("reflash-connect", "Reflash.Assets.reflash-connect", "Connect", "Connect")
+                .Register("reflash-connect", "Reflash.Assets.reflash-connect", L10n.T("Connect"), L10n.T("Connect"))
                 .Orientation("landscape", "portrait");
 
             // Connect replaces nothing, so no prefix routes to it - but it still has to close when a vanilla app

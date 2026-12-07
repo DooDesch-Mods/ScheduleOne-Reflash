@@ -1,0 +1,14 @@
+{
+  "Journal": "Diário",
+  "Hover a task to view details": "Passe o mouse sobre uma missão para ver os detalhes",
+  "Tap a task to view details": "Toque numa missão para ver os detalhes",
+  "Expires in {0}": "Expira em {0}",
+  "Tasks": "Missões",
+  "Completed": "Concluídas",
+  "Failed": "Falhadas",
+  "Active": "Ativa",
+  "Map": "Mapa",
+  "Not on map": "Não está no mapa",
+  "Nothing to do for now...": "Nada a fazer por enquanto...",
+  "Task Details": "Detalhes da missão"
+}

@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using MelonLoader;
 
 namespace Reflash
@@ -26,22 +27,19 @@ namespace Reflash
 
             _takeOver = _category.CreateEntry(
                 "ReplaceVanillaApps", false,
-                description: "Phone icons open the Reflash apps instead of the original screens. Off: only the "
-                           + "Connect app is added.");
+                description: L10n.T("Phone icons open the Reflash apps instead of the original screens. Off: only the Connect app is added."));
 
             _companion = _category.CreateEntry(
                 "Companion", false,
-                description: "Serves the apps to a real phone on your network. Set by the Connect app. Opens a port; "
-                           + "pairing needs the code on screen.");
+                description: L10n.T("Serves the apps to a real phone on your network. Set by the Connect app. Opens a port; pairing needs the code on screen."));
 
             _port = _category.CreateEntry(
                 "CompanionPort", 6180,
-                description: "Port for the phone server. Change it only if another program uses it.");
+                description: L10n.T("Port for the phone server. Change it only if another program uses it."));
 
             _relay = _category.CreateEntry(
                 "Relay", true,
-                description: "A phone on another network connects through relay.doodesch.de, end-to-end encrypted. "
-                           + "Set by the Connect app. Off: same network only.");
+                description: L10n.T("A phone on another network connects through relay.doodesch.de, end-to-end encrypted. Set by the Connect app. Off: same network only."));
 
             // Hidden: only for running the relay locally while working on it.
             _relayUrl = _category.CreateEntry(

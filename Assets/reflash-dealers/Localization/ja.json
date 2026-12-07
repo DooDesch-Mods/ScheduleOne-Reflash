@@ -1,0 +1,10 @@
+{
+  "Assigned Customers ({0}/{1})": "割り当て顧客 ({0}/{1})",
+  "Cash": "現金",
+  "Cut": "取り分",
+  "No Items in inventory": "インベントリにアイテムがありません",
+  "Assign Customer": "顧客を割り当て",
+  "No customers to assign": "割り当てる顧客がいません",
+  "Dealer Management": "ディーラー管理",
+  "You haven't recruited any dealers": "まだディーラーを採用していません"
+}

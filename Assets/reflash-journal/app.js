@@ -45,7 +45,7 @@ function current() {
 
 function render() {
   // Vanilla titles this app "Journal" and shows the rank nowhere on it, so neither does this.
-  titleEl.textContent = 'Journal';
+  titleEl.textContent = t('Journal');
 
   renderList();
   renderDetail();
@@ -144,8 +144,8 @@ function renderDetail() {
     var hint = document.createElement('div');
     hint.className = 'hint on';
     // Vanilla's sentence in the game, where a hover picks the task; a phone has no hover, so it is told to tap.
-    hint.appendChild(span('mouse', 'Hover a task to view details'));
-    hint.appendChild(span('touch', 'Tap a task to view details'));
+    hint.appendChild(span('mouse', t('Hover a task to view details')));
+    hint.appendChild(span('touch', t('Tap a task to view details')));
     detailEl.appendChild(hint);
     return;
   }
@@ -165,7 +165,7 @@ function renderDetail() {
   if (q.expires) {
     var expiry = document.createElement('div');
     expiry.className = 'detail-label' + (q.critical ? ' critical' : '');
-    expiry.textContent = 'Expires in ' + q.expires;
+    expiry.textContent = t('Expires in {0}', q.expires);
     detailEl.appendChild(expiry);
   }
 
@@ -174,7 +174,7 @@ function renderDetail() {
 
   var label = document.createElement('div');
   label.className = 'detail-label';
-  label.textContent = 'Tasks';
+  label.textContent = t('Tasks');
   detailEl.appendChild(label);
 
   for (var i = 0; i < steps.length; i++) detailEl.appendChild(stepRow(q, steps[i], i));
@@ -203,7 +203,7 @@ function stepRow(quest, step, index) {
   // Vanilla writes the state out at the right edge - "Completed", "Active" - rather than drawing a tick.
   var mark = document.createElement('div');
   mark.className = 'step-state';
-  mark.textContent = step.state === 'completed' ? 'Completed' : step.state === 'failed' ? 'Failed' : 'Active';
+  mark.textContent = step.state === 'completed' ? t('Completed') : step.state === 'failed' ? t('Failed') : t('Active');
   row.appendChild(mark);
 
   // Only an active step with somewhere to point at gets the button - offering it otherwise would be a button
@@ -211,7 +211,7 @@ function stepRow(quest, step, index) {
   if (step.poi && step.state === 'active') {
     var pin = document.createElement('button');
     pin.className = 'pin';
-    pin.textContent = 'Map';
+    pin.textContent = t('Map');
     pin.setAttribute('data-quest', quest.id);
     pin.setAttribute('data-step', String(index));
     pin.addEventListener('click', showOnMap);
@@ -230,7 +230,7 @@ function showOnMap(e) {
 
   // Opening the map closes this app, so there is nothing to update on success. A refusal is worth saying out
   // loud rather than looking like a dead button.
-  if (reply !== 'ok') btn.textContent = 'Not on map';
+  if (reply !== 'ok') btn.textContent = t('Not on map');
 }
 
 document.getElementById('back').addEventListener('click', toList);
@@ -254,6 +254,9 @@ s1.on('reflash-journal.changed', function () {
   read();
   render();
 });
+
+// Everything the page writes from script is drawn again in the new language.
+window.addEventListener('languagechange', render);
 
 read();
 render();

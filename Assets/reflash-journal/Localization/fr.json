@@ -1,0 +1,14 @@
+{
+  "Journal": "Journal",
+  "Hover a task to view details": "Survole une tâche pour voir les détails",
+  "Tap a task to view details": "Touche une tâche pour voir les détails",
+  "Expires in {0}": "Expire dans {0}",
+  "Tasks": "Tâches",
+  "Completed": "Terminées",
+  "Failed": "Échouées",
+  "Active": "Active",
+  "Map": "Carte",
+  "Not on map": "Pas sur la carte",
+  "Nothing to do for now...": "Rien à faire pour l'instant...",
+  "Task Details": "Détails de la tâche"
+}

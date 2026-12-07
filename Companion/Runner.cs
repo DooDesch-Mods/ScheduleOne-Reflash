@@ -1,3 +1,5 @@
+using DooDesch.Localization;
+
 namespace Reflash.Companion
 {
     /// <summary>
@@ -50,13 +52,13 @@ namespace Reflash.Companion
             if (!_bound) _bound = _bundles.Bind();
             if (!_bound)
             {
-                Problem = "Needs Sideload 1.1.0 or newer.";
+                Problem = L10n.T("Needs Sideload 1.1.0 or newer.");
                 return false;
             }
 
             if (!_server.Start(Prefs.CompanionPort))
             {
-                Problem = "Port " + Prefs.CompanionPort + " is in use. Set a free CompanionPort in MelonPreferences.cfg.";
+                Problem = L10n.T("Port {0} is in use. Set a free CompanionPort in MelonPreferences.cfg.", Prefs.CompanionPort);
                 return false;
             }
 

@@ -1,0 +1,23 @@
+{
+  "No shops deliver yet.": "まだ配達するショップはありません。",
+  "{0} items": "{0} 個のアイテム",
+  "< Back": "< 戻る",
+  "Destination": "配達先",
+  "Loading Dock": "積込みドック",
+  "Item Total": "アイテム小計",
+  "Delivery Fee": "配送料",
+  "Order Total": "注文合計",
+  "Delivery Time": "配達時間",
+  "Place Order": "注文する",
+  "{0} items, at least ${1}": "{0} 個のアイテム、最低 ${1}",
+  "Order": "注文",
+  "Order refused: not enough cash or no free loading dock.": "注文が拒否されました: 現金不足か、空いている積込みドックがありません。",
+  "Order failed.": "注文に失敗しました。",
+  "There are no active deliveries": "進行中の配達はありません",
+  "There are no past deliveries": "過去の配達はありません",
+  "Reorder": "再注文",
+  "Shop not unlocked yet.": "ショップはまだ解放されていません。",
+  "Shops": "ショップ",
+  "Active Orders": "進行中の注文",
+  "Past Orders": "過去の注文"
+}
