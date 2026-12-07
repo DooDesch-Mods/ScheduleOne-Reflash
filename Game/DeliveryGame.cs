@@ -70,7 +70,7 @@ namespace Reflash.Game
 
         public int Balance =>
             NetworkSingleton<MoneyManager>.InstanceExists
-                ? (int)Math.Round(NetworkSingleton<MoneyManager>.Instance.sync___get_value_onlineBalance())
+                ? (int)Math.Round(GameVersion.OnlineBalance(NetworkSingleton<MoneyManager>.Instance))
                 : 0;
 
         public List<ShopView> Shops()
@@ -84,9 +84,9 @@ namespace Reflash.Game
                 var view = new ShopView
                 {
                     Id = ShopId(shop),
-                    Name = Label(element, 0, shop.MatchingShopInterfaceName),
+                    Name = Label(element, 0, shop.MatchingShop?.ShopName ?? GameVersion.ShopKey(shop)),
                     Description = Label(element, 1, ""),
-                    Colour = Hex(shop.ShopColor),
+                    Colour = GameVersion.TryShopColour(shop, out var shopColour) ? Hex(shopColour) : "",
                     IconKey = IconKey(shop),
                     HasIcon = _icons.Has(IconKey(shop)),
                 };
@@ -141,16 +141,17 @@ namespace Reflash.Game
                 DeliveryInstance d = deliveries[i];
                 if (d == null) continue;
 
-                DeliveryShop shop = ShopNamed(d.StoreName);
+                string shopKey = GameVersion.ShopKeyOf(d);
+                DeliveryShop shop = ShopNamed(shopKey);
 
                 var view = new DeliveryView
                 {
                     Id = d.DeliveryID,
-                    Shop = Text.Clean(d.StoreName),
+                    Shop = ShopDisplayName(shop, shopKey),
                     Destination = d.Destination != null ? Text.Clean(d.Destination.PropertyName) : PropertyNamed(d.DestinationCode),
                     Dock = "Loading Dock " + (d.LoadingDockIndex + 1),
                     ShopId = shop == null ? "" : ShopId(shop),
-                    ShopColour = ColourOf(look?._shopTextColorFont, d.StoreName),
+                    ShopColour = ColourOf(look?._shopTextColorFont, shopKey),
                     Description = DescriptionOf(shop),
                 };
 
@@ -204,17 +205,18 @@ namespace Reflash.Game
                 // Vanilla's IsValidReceipt: an order still on its way belongs to the other tab.
                 if (r == null || string.IsNullOrEmpty(r.DeliveryID) || IsActive(mgr, r.DeliveryID)) continue;
 
-                DeliveryShop shop = ShopNamed(r.StoreName);
+                string shopKey = GameVersion.ShopKeyOf(r);
+                DeliveryShop shop = ShopNamed(shopKey);
 
                 var view = new DeliveryView
                 {
                     Id = r.DeliveryID,
-                    Shop = Text.Clean(r.StoreName),
+                    Shop = ShopDisplayName(shop, shopKey),
                     Destination = PropertyNamed(r.DestinationCode),
                     Dock = "Loading Dock " + (r.LoadingDockIndex + 1),
                     Status = "Delivered",
                     ShopId = shop == null ? "" : ShopId(shop),
-                    ShopColour = ColourOf(look?._shopTextColorFont, r.StoreName),
+                    ShopColour = ColourOf(look?._shopTextColorFont, shopKey),
                     Description = DescriptionOf(shop),
                 };
 
@@ -266,6 +268,16 @@ namespace Reflash.Game
                 Core.Log.Warning($"[Reflash/delivery] no colour for '{name}': {e.Message}");
                 return "";
             }
+        }
+
+        /// <summary>
+        /// The shop name on an order. 0.4.7 keeps the store's display name on the order itself; 0.4.8 keeps only a
+        /// shop code, so the name is the matching shop's own (localized) one.
+        /// </summary>
+        private static string ShopDisplayName(DeliveryShop shop, string shopKey)
+        {
+            string localized = shop?.MatchingShop?.ShopName;
+            return Text.Clean(string.IsNullOrEmpty(localized) ? shopKey : localized);
         }
 
         /// <summary>The line vanilla prints under the shop name - the shop interface's own description.</summary>
@@ -421,25 +433,31 @@ namespace Reflash.Game
         {
             // The dropdowns are filled when the vanilla screen opens the shop, and this mod never opens it - so
             // without this they are empty and there is nowhere to send anything.
+            DropdownRef destination = GameVersion.ShopDropdown(shop, dock: false);
+            DropdownRef docks = GameVersion.ShopDropdown(shop, dock: true);
+
             try
             {
-                if (shop.DestinationDropdown != null && shop.DestinationDropdown.options.Count == 0)
+                if (destination.Exists && destination.Count == 0)
                     shop.RefreshDestinationUI();
 
-                if (shop.LoadingDockDropdown != null && shop.LoadingDockDropdown.options.Count == 0)
+                if (docks.Exists && docks.Count == 0)
                     shop.RefreshLoadingDockUI();
             }
-            catch { }
+            catch (Exception e)
+            {
+                Core.Log.Warning($"[Reflash/delivery] could not fill the destination lists of '{GameVersion.ShopKey(shop)}': {e.Message}");
+            }
 
-            Options(shop.DestinationDropdown, view.Destinations);
-            Options(shop.LoadingDockDropdown, view.Docks);
-            view.DestinationIndex = shop.DestinationDropdown == null ? 0 : shop.DestinationDropdown.value;
-            view.DockIndex = shop.LoadingDockDropdown == null ? 0 : shop.LoadingDockDropdown.value;
+            Options(destination, view.Destinations);
+            Options(docks, view.Docks);
+            view.DestinationIndex = destination.Value;
+            view.DockIndex = docks.Value;
 
-            view.ItemTotal = Read(shop.ItemTotalLabel);
-            view.Fee = Read(shop.DeliveryFeeLabel);
-            view.OrderTotal = Read(shop.OrderTotalLabel);
-            view.Time = Read(shop.DeliveryTimeLabel);
+            view.ItemTotal = Read(GameVersion.ShopLabel(shop, "ItemTotalLabel"));
+            view.Fee = Read(GameVersion.ShopLabel(shop, "DeliveryFeeLabel"));
+            view.OrderTotal = Read(GameVersion.ShopLabel(shop, "OrderTotalLabel"));
+            view.Time = Read(GameVersion.ShopLabel(shop, "DeliveryTimeLabel"));
 
             try
             {
@@ -452,16 +470,19 @@ namespace Reflash.Game
             }
         }
 
-        private static void Options(UnityEngine.UI.Dropdown drop, List<string> into)
+        private static void Options(DropdownRef drop, List<string> into)
         {
             try
             {
-                if (drop == null) return;
+                if (!drop.Exists) return;
 
-                for (int i = 0; i < drop.options.Count; i++)
-                    into.Add(Text.Clean(drop.options[i].text));
+                for (int i = 0; i < drop.Count; i++)
+                    into.Add(Text.Clean(drop.TextAt(i)));
             }
-            catch { }
+            catch (Exception e)
+            {
+                Core.Log.Warning($"[Reflash/delivery] a destination list could not be read: {e.Message}");
+            }
         }
 
         /// <summary>
@@ -473,20 +494,16 @@ namespace Reflash.Game
             DeliveryShop shop = FindShop(shopId);
             if (shop == null) return Reply.NotFound;
 
-            UnityEngine.UI.Dropdown drop = dock ? shop.LoadingDockDropdown : shop.DestinationDropdown;
-            if (drop == null) return Reply.NotFound;
+            DropdownRef drop = GameVersion.ShopDropdown(shop, dock);
+            if (!drop.Exists) return Reply.NotFound;
 
-            if (index < 0 || index >= drop.options.Count) return Reply.BadArgs;
+            if (index < 0 || index >= drop.Count) return Reply.BadArgs;
 
-            drop.value = index;
+            drop.Value = index;
             return Reply.Ok;
         }
 
-        private static string Read(UnityEngine.UI.Text label)
-        {
-            try { return label == null ? "" : Text.Clean(label.text); }
-            catch { return ""; }
-        }
+        private static string Read(string label) => Text.Clean(label);
 
         public int ActiveCount
         {
@@ -638,7 +655,7 @@ namespace Reflash.Game
         private static string Hex(UnityEngine.Color c) => Colours.Hex(c);
 
         /// <summary>The shop's own name is its id - it is what the game keys deliveries by, and it is stable.</summary>
-        private static string ShopId(DeliveryShop shop) => shop.MatchingShopInterfaceName ?? "";
+        private static string ShopId(DeliveryShop shop) => GameVersion.ShopKey(shop);
 
         /// <summary>
         /// The same shop, as a name a URL can carry.
@@ -699,10 +716,11 @@ namespace Reflash.Game
                 DeliveryReceipt r = receipts[i];
                 if (r == null || r.DeliveryID != deliveryId) continue;
 
-                DeliveryShop shop = ShopNamed(r.StoreName);
+                string shopKey = GameVersion.ShopKeyOf(r);
+                DeliveryShop shop = ShopNamed(shopKey);
                 if (shop == null || r.Items == null)
                 {
-                    Core.Log.Warning($"[Reflash/delivery] reorder {deliveryId}: no shop named '{r.StoreName}'");
+                    Core.Log.Warning($"[Reflash/delivery] reorder {deliveryId}: no shop named '{shopKey}'");
                     return Reply.NotFound;
                 }
 
@@ -720,7 +738,7 @@ namespace Reflash.Game
                 // Vanilla's own Reorder: it takes the receipt's destination and dock along with its items, which a
                 // plain order through the panel does not - that one was refused with "Select a destination".
                 shop.Reorder(r);
-                Core.Log.Msg($"delivery reordered: {r.StoreName} -> {r.DestinationCode}, dock {r.LoadingDockIndex + 1}");
+                Core.Log.Msg($"delivery reordered: {shopKey} -> {r.DestinationCode}, dock {r.LoadingDockIndex + 1}");
                 return Reply.Ok;
             }
 

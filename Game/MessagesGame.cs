@@ -235,9 +235,9 @@ namespace Reflash.Game
                     {
                         // No timestamp: the game's Message carries none, and inventing one would be a prettier lie
                         // than showing nothing.
-                        From = m.sender == Message.ESenderType.Player ? "me" : "them",
-                        Text = Text.Clean(m.text),
-                        EndOfGroup = m.endOfGroup,
+                        From = GameVersion.FromPlayer(m) ? "me" : "them",
+                        Text = Text.Clean(GameVersion.MessageText(m, c)),
+                        EndOfGroup = GameVersion.EndOfGroup(m),
                     });
                 }
             }
@@ -245,7 +245,7 @@ namespace Reflash.Game
             Il2CppSystem.Collections.Generic.List<Response> responses = c.currentResponses;
             if (responses != null)
                 for (int i = 0; i < responses.Count; i++)
-                    if (responses[i] != null) view.Replies.Add(Text.Clean(responses[i].text));
+                    if (responses[i] != null) view.Replies.Add(Text.Clean(GameVersion.ResponseText(responses[i], c)));
 
             // Only the lines the game would show. ShouldShow is the "does this belong here at all" gate; IsValid is
             // the "can it be used right now" one, and the vanilla UI greys out rather than hides the second kind -
@@ -265,7 +265,7 @@ namespace Reflash.Game
 
                     view.Sendables.Add(new SendableView
                     {
-                        Text = Text.Clean(s.Text),
+                        Text = Text.Clean(GameVersion.SendableText(s)),
                         Valid = valid,
                         Reason = Text.Clean(reason),
                     });
@@ -339,7 +339,7 @@ namespace Reflash.Game
 
                 hash = hash * 31 + responses.Count;
                 for (int i = 0; i < responses.Count; i++)
-                    if (responses[i] != null) hash = hash * 31 + (responses[i].text ?? "").GetHashCode();
+                    if (responses[i] != null) hash = hash * 31 + GameVersion.ResponseText(responses[i], c).GetHashCode();
 
                 return hash;
             }
@@ -360,7 +360,7 @@ namespace Reflash.Game
                     SendableMessage s = sendables[i];
                     if (s == null || !s.ShouldShow()) continue;
 
-                    hash = hash * 31 + (s.Text ?? "").GetHashCode();
+                    hash = hash * 31 + GameVersion.SendableText(s).GetHashCode();
                 }
 
                 return hash;
@@ -429,7 +429,7 @@ namespace Reflash.Game
 
             // network: true unless the response opts out of the default behaviour - the same condition the vanilla
             // reply buttons pass, which is what keeps quest callbacks working.
-            c.ResponseChosen(chosen, !chosen.disableDefaultResponseBehaviour);
+            c.ResponseChosen(chosen, !GameVersion.DisablesDefaultResponse(chosen));
             return Reply.Ok;
         }
 
@@ -534,8 +534,8 @@ namespace Reflash.Game
 
             var view = new OrderSheetView
             {
-                Title = s.TitleLabel == null ? "" : Text.Clean(s.TitleLabel.text),
-                Subtitle = s.SubtitleLabel == null ? "" : Text.Clean(s.SubtitleLabel.text),
+                Title = Text.Clean(GameVersion.SheetTitle(s)),
+                Subtitle = Text.Clean(GameVersion.SheetSubtitle(s)),
                 OrderLimit = (int)Math.Round(s.orderLimit),
                 Debt = SupplierDebt(s),
             };
@@ -597,7 +597,7 @@ namespace Reflash.Game
             var time = NetworkSingleton<Il2CppScheduleOne.GameTime.TimeManager>.Instance;
             int today = time.DailyMinSum;
 
-            view.Now = Text.Clean(Il2CppScheduleOne.GameTime.TimeManager.Get12HourTime(time.CurrentTime));
+            view.Now = Text.Clean(GameVersion.Time12(time.CurrentTime));
             view.Minutes = today;
 
             foreach (Il2CppScheduleOne.Economy.EDealWindow window in new[]
@@ -829,7 +829,7 @@ namespace Reflash.Game
             if (history == null || history.Count == 0) return "";
 
             Message last = history[history.Count - 1];
-            return last == null ? "" : Text.Clean(last.text);
+            return last == null ? "" : Text.Clean(GameVersion.MessageText(last, c));
         }
 
         private static MSGConversation Find(string npcId)

@@ -176,7 +176,7 @@ namespace Reflash.Game
             var node = new NodeView
             {
                 Id = npc.ID,
-                Name = Text.Clean(npc.FullName),
+                Name = Text.Clean(GameVersion.NpcName(npc)),
                 X = x,
                 Y = y,
                 Unlocked = npc.RelationData != null && npc.RelationData.Unlocked,
