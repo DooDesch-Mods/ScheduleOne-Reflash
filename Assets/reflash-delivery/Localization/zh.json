@@ -1,0 +1,23 @@
+{
+  "No shops deliver yet.": "还没有商店提供配送。",
+  "{0} items": "{0} 件物品",
+  "< Back": "< 返回",
+  "Destination": "目的地",
+  "Loading Dock": "装货码头",
+  "Item Total": "物品小计",
+  "Delivery Fee": "配送费",
+  "Order Total": "订单总额",
+  "Delivery Time": "配送时间",
+  "Place Order": "下单",
+  "{0} items, at least ${1}": "{0} 件物品，至少 ${1}",
+  "Order": "订单",
+  "Order refused: not enough cash or no free loading dock.": "订单被拒绝：现金不足或没有空闲的装货码头。",
+  "Order failed.": "下单失败。",
+  "There are no active deliveries": "目前没有进行中的配送",
+  "There are no past deliveries": "没有过往的配送",
+  "Reorder": "再次订购",
+  "Shop not unlocked yet.": "商店尚未解锁。",
+  "Shops": "商店",
+  "Active Orders": "进行中的订单",
+  "Past Orders": "过往订单"
+}

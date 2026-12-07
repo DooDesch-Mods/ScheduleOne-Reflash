@@ -1,0 +1,22 @@
+{
+  "No messages.": "Aucun message.",
+  "Fair price: ${0}": "Prix juste : ${0}",
+  "Search products...": "Rechercher des produits...",
+  "Messages": "Messages",
+  "Debt": "Dettes",
+  "Send Message": "Envoyer un message",
+  "Cancel": "Annuler",
+  "Counter-offer": "Contre-offre",
+  "Customer Receives": "Le client reçoit",
+  "You Receive": "Tu reçois",
+  "Send": "Envoyer",
+  "Previous": "Précédent",
+  "Next": "Suivant",
+  "Select Deal Time": "Choisir l'heure du deal",
+  "You can complete the deal any time within the window": "Tu peux conclure le deal à tout moment pendant la fenêtre",
+  "Current Time": "Heure actuelle",
+  "Order Total": "Total de la commande",
+  "Order Limit": "Limite de commande",
+  "Item Limit": "Limite d'articles",
+  "Place Order": "Commander"
+}

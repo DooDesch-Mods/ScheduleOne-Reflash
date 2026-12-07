@@ -1,0 +1,22 @@
+{
+  "No messages.": "没有消息。",
+  "Fair price: ${0}": "合理价格：${0}",
+  "Search products...": "搜索商品...",
+  "Messages": "短信",
+  "Debt": "债务",
+  "Send Message": "发送消息",
+  "Cancel": "取消",
+  "Counter-offer": "还价",
+  "Customer Receives": "客户收到",
+  "You Receive": "你收到",
+  "Send": "发送",
+  "Previous": "上一个",
+  "Next": "下一个",
+  "Select Deal Time": "选择交易时间",
+  "You can complete the deal any time within the window": "你可以在时间段内的任何时候完成交易",
+  "Current Time": "当前时间",
+  "Order Total": "订单总额",
+  "Order Limit": "订单上限",
+  "Item Limit": "物品上限",
+  "Place Order": "下单"
+}

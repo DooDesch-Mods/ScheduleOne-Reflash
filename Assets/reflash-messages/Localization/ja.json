@@ -1,0 +1,22 @@
+{
+  "No messages.": "メッセージはありません。",
+  "Fair price: ${0}": "適正価格: ${0}",
+  "Search products...": "商品を検索...",
+  "Messages": "メッセージ",
+  "Debt": "借金",
+  "Send Message": "メッセージを送信",
+  "Cancel": "キャンセル",
+  "Counter-offer": "逆提案",
+  "Customer Receives": "顧客が受け取る",
+  "You Receive": "あなたが受け取る",
+  "Send": "送信",
+  "Previous": "前へ",
+  "Next": "次へ",
+  "Select Deal Time": "取引時間を選択",
+  "You can complete the deal any time within the window": "時間枠内であればいつでも取引を完了できます",
+  "Current Time": "現在時刻",
+  "Order Total": "注文合計",
+  "Order Limit": "注文上限",
+  "Item Limit": "アイテム上限",
+  "Place Order": "注文する"
+}

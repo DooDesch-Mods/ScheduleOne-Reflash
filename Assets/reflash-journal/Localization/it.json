@@ -1,0 +1,14 @@
+{
+  "Journal": "Diario",
+  "Hover a task to view details": "Passa sopra un incarico per vederne i dettagli",
+  "Tap a task to view details": "Tocca un incarico per vederne i dettagli",
+  "Expires in {0}": "Scade tra {0}",
+  "Tasks": "Incarichi",
+  "Completed": "Completati",
+  "Failed": "Falliti",
+  "Active": "Attivo",
+  "Map": "Mappa",
+  "Not on map": "Non sulla mappa",
+  "Nothing to do for now...": "Niente da fare per ora...",
+  "Task Details": "Dettagli incarico"
+}

@@ -1,0 +1,23 @@
+{
+  "No shops deliver yet.": "Noch keine Shops liefern.",
+  "{0} items": "{0} Artikel",
+  "< Back": "< Zurück",
+  "Destination": "Ziel",
+  "Loading Dock": "Ladedock",
+  "Item Total": "Artikelsumme",
+  "Delivery Fee": "Liefergebühr",
+  "Order Total": "Gesamtsumme",
+  "Delivery Time": "Lieferzeit",
+  "Place Order": "Bestellen",
+  "{0} items, at least ${1}": "{0} Artikel, mindestens ${1}",
+  "Order": "Bestellung",
+  "Order refused: not enough cash or no free loading dock.": "Bestellung abgelehnt: nicht genug Bargeld oder kein freies Ladedock.",
+  "Order failed.": "Bestellung fehlgeschlagen.",
+  "There are no active deliveries": "Es gibt keine aktiven Lieferungen",
+  "There are no past deliveries": "Es gibt keine vergangenen Lieferungen",
+  "Reorder": "Erneut bestellen",
+  "Shop not unlocked yet.": "Shop noch nicht freigeschaltet.",
+  "Shops": "Shops",
+  "Active Orders": "Aktive Bestellungen",
+  "Past Orders": "Vergangene Bestellungen"
+}

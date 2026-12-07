@@ -1,0 +1,14 @@
+{
+  "Journal": "日志",
+  "Hover a task to view details": "将鼠标悬停在任务上以查看详情",
+  "Tap a task to view details": "点击任务以查看详情",
+  "Expires in {0}": "{0} 后过期",
+  "Tasks": "任务",
+  "Completed": "已完成",
+  "Failed": "失败",
+  "Active": "进行中",
+  "Map": "地图",
+  "Not on map": "不在地图上",
+  "Nothing to do for now...": "目前没有可做的事情...",
+  "Task Details": "任务详情"
+}
