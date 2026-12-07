@@ -33,18 +33,29 @@ namespace Reflash.Game
                 var view = new QuestView
                 {
                     Id = QuestId(q, i),
-                    Title = Text.Clean(q.Title),
-                    Subtitle = Text.Clean(q.Subtitle),
-                    Description = Text.Clean(q.Description),
+                    Title = Text.Clean(GameVersion.QuestTitle(q)),
+                    Subtitle = Text.Clean(GameVersion.QuestSubtitle(q)),
+                    Description = Text.Clean(GameVersion.QuestDescription(q)),
                     Tracked = q.IsTracked,
                 };
 
                 if (q.Expires)
                 {
-                    view.ExpiresIn = Text.Clean(q.GetExpiryText());
+                    int minsLeft = 0;
 
                     // The same threshold vanilla colours red - two hours, expressed in minutes as the game counts.
-                    try { view.Critical = q.GetMinsUntilExpiry() <= 120; } catch { view.Critical = false; }
+                    try
+                    {
+                        minsLeft = q.GetMinsUntilExpiry();
+                        view.Critical = minsLeft <= 120;
+                    }
+                    catch (Exception e)
+                    {
+                        view.Critical = false;
+                        Core.Log.Warning($"[Reflash/journal] expiry of '{view.Title}' unreadable, shown as not critical: {e.Message}");
+                    }
+
+                    view.ExpiresIn = Text.Clean(GameVersion.QuestExpiry(q, minsLeft));
                 }
 
                 Il2CppSystem.Collections.Generic.List<QuestEntry> entries = q.Entries;
@@ -57,7 +68,7 @@ namespace Reflash.Game
 
                         view.Steps.Add(new QuestStepView
                         {
-                            Title = Text.Clean(entry.Title),
+                            Title = Text.Clean(GameVersion.EntryTitle(entry)),
                             State = StateName(entry.State),
                             HasPoi = entry.PoI != null,
                         });
@@ -129,7 +140,7 @@ namespace Reflash.Game
 
             bool tracked = !quest.IsTracked;
             quest.SetIsTracked(tracked);
-            Core.Log.Msg($"[Reflash/journal] {(tracked ? "tracking" : "untracked")} '{Text.Clean(quest.Title)}'");
+            Core.Log.Msg($"[Reflash/journal] {(tracked ? "tracking" : "untracked")} '{Text.Clean(GameVersion.QuestTitle(quest))}'");
             return Reply.Ok;
         }
 

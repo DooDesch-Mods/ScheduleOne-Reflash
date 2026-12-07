@@ -118,9 +118,9 @@ namespace Reflash.Game
         private DealerView ViewOf(GameDealer d) => new DealerView
         {
             Id = d.ID,
-            Name = Text.Clean(d.FullName),
+            Name = Text.Clean(GameVersion.NpcName(d)),
             Region = Text.Clean(d.Region.ToString()),
-            Home = Text.Clean(d.DealerData.HomeName),
+            Home = Text.Clean(GameVersion.DealerHome(d.DealerData)),
             Cash = (int)Math.Round(d.Cash),
             CutPercent = (int)Math.Round(d.DealerData.SalesCutPercentage * 100f),
             CustomerCount = d.AssignedCustomers?.Count ?? 0,
@@ -296,7 +296,7 @@ namespace Reflash.Game
             var view = new ContactView
             {
                 Id = npc.ID,
-                Name = Text.Clean(npc.FullName),
+                Name = Text.Clean(GameVersion.NpcName(npc)),
                 Region = Text.Clean(npc.Region.ToString()),
             };
 
