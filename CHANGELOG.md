@@ -3,6 +3,14 @@
 All notable changes to Reflash are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-07
+
+### Changed
+
+- Ready for game update 0.4.8 (also runs on 0.4.7).
+- Texts follow the game language: German, French, Spanish, Italian, Portuguese, Japanese and Chinese.
+- Needs Sideload 1.37.0 or newer.
+
 ## [1.1.1] - 2026-11-16
 
 ### Fixed

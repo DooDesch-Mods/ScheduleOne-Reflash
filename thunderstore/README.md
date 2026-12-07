@@ -16,7 +16,7 @@ a second screen - same save, same moment, while the game keeps the whole monitor
 
 [![MLVScan Reflash.dll](https://mlvscan.com/attestations/att_8oICBheT-2JY3XTi2rL48e70/badge.svg)](https://mlvscan.com/attestations/att_8oICBheT-2JY3XTi2rL48e70)
 
-![Version](https://img.shields.io/badge/version-1.1.1-blue)
+![Version](https://img.shields.io/badge/version-1.2.0-blue)
 [![Discord](https://mods.doodesch.de/img/badge.svg)](https://mods.doodesch.de) [![Polyfill](https://polyfill.doomods.com/badge/reflash.svg)](https://polyfill.doomods.com/mod/reflash)
 
 ## How to use it
@@ -63,7 +63,7 @@ same switch puts the originals back.
 
 ## Before you install
 
-- Needs **[Sideload](https://thunderstore.io/c/schedule-i/p/DooDesch/Sideload/)** `1.36.5` or newer. A mod
+- Needs **[Sideload](https://thunderstore.io/c/schedule-i/p/DooDesch/Sideload/)** `1.37.0` or newer. A mod
   manager installs it with this one.
 - Your phone can be on any network. On mobile data or another Wi-Fi it connects through
   `relay.doodesch.de`, end to end encrypted. **Same Wi-Fi only** in Connect turns that off.
