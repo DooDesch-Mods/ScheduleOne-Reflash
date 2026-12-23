@@ -12,7 +12,7 @@
 >
 > Built on [Sideload](https://www.nexusmods.com/schedule1/mods/2360), which is a hard requirement.
 
-![Version](https://img.shields.io/badge/version-1.2.0-blue)
+![Version](https://img.shields.io/badge/version-1.2.1-blue)
 ![Game](https://img.shields.io/badge/game-Schedule%20I-purple)
 ![MelonLoader](https://img.shields.io/badge/MelonLoader-0.7.3+-green)
 ![Sideload](https://img.shields.io/badge/Sideload-1.37.0+-orange)

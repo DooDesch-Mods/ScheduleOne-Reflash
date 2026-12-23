@@ -3,6 +3,12 @@
 All notable changes to Reflash are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-23
+
+### Fixed
+
+- The map shows place names again on game 0.4.8. They were missing there.
+
 ## [1.2.0] - 2026-12-07
 
 ### Changed

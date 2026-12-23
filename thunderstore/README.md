@@ -16,7 +16,7 @@ a second screen - same save, same moment, while the game keeps the whole monitor
 
 [![MLVScan Reflash.dll](https://mlvscan.com/attestations/att_KWd5yrUD-0TIyO1LWVJ2YtH_/badge.svg)](https://mlvscan.com/attestations/att_KWd5yrUD-0TIyO1LWVJ2YtH_)
 
-![Version](https://img.shields.io/badge/version-1.2.0-blue)
+![Version](https://img.shields.io/badge/version-1.2.1-blue)
 [![Discord](https://mods.doodesch.de/img/badge.svg)](https://mods.doodesch.de) [![Polyfill](https://polyfill.doomods.com/badge/reflash.svg)](https://polyfill.doomods.com/mod/reflash)
 
 ## How to use it
