@@ -348,37 +348,48 @@ namespace Reflash.Game
             }
 
             float scale = content.lossyScale.x;
-            var texts = layer.GetComponentsInChildren<UnityEngine.UI.Text>();
+            string first = null;
 
-            for (int i = 0; i < texts.Length; i++)
+            void Add(RectTransform rt, string name, float size, Color colour, bool top)
             {
-                UnityEngine.UI.Text text = texts[i];
-                if (text == null || string.IsNullOrWhiteSpace(text.text)) continue;
-
-                RectTransform rt = text.rectTransform;
                 Vector3 local = content.InverseTransformPoint(rt.TransformPoint((Vector3)rt.rect.center));
                 float k = scale > 0f ? rt.lossyScale.x / scale : 1f;
 
                 labels.Add(new PlaceNameView
                 {
-                    Text = text.text.Trim(),
+                    Text = name.Trim(),
                     X = (local.x - area.xMin) / area.width,
                     Y = (area.yMax - local.y) / area.height,
                     Width = rt.rect.width * k / area.width,
                     Height = rt.rect.height * k / area.width,
-                    Size = DrawnSize(text) * k / area.width,
-                    Colour = Hex(text.color),
-                    Top = text.alignment.ToString().StartsWith("Upper"),
+                    Size = size * k / area.width,
+                    Colour = Hex(colour),
+                    Top = top,
                     Rotation = Mathf.DeltaAngle(content.eulerAngles.z, rt.eulerAngles.z),
                 });
+                first ??= $"'{name.Trim()}', is drawn at {size}";
+            }
+
+            // The place names are legacy text on 0.4.7 and TextMeshPro on 0.4.8.
+            foreach (UnityEngine.UI.Text text in layer.GetComponentsInChildren<UnityEngine.UI.Text>())
+            {
+                if (text == null || string.IsNullOrWhiteSpace(text.text)) continue;
+                Add(text.rectTransform, text.text, DrawnSize(text), text.color, text.alignment.ToString().StartsWith("Upper"));
+            }
+
+            foreach (Il2CppTMPro.TMP_Text text in layer.GetComponentsInChildren<Il2CppTMPro.TMP_Text>())
+            {
+                if (text == null || string.IsNullOrWhiteSpace(text.text)) continue;
+                // An auto-sized name holds its drawn size only once its mesh is built.
+                if (text.enableAutoSizing) text.ForceMeshUpdate(true);
+                Add(text.rectTransform, text.text, text.fontSize, text.color,
+                    text.verticalAlignment == Il2CppTMPro.VerticalAlignmentOptions.Top);
             }
 
             if (labels.Count > 0)
             {
                 _labels = labels;
-                UnityEngine.UI.Text first = texts[0];
-                Core.Log?.Msg($"Map: {labels.Count} place names read off the vanilla map. The first, '{first.text.Trim()}', "
-                    + $"is set at {first.fontSize} and drawn at {DrawnSize(first)}.");
+                Core.Log?.Msg($"Map: {labels.Count} place names read off the vanilla map. The first, {first}.");
             }
             else Core.Log?.Warning("Map: the vanilla map's label layer holds no text - no place names this time.");
 
