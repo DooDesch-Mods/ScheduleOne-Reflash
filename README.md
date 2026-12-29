@@ -4,6 +4,8 @@
 
 **Download:** [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2879) · [Thunderstore](https://thunderstore.io/c/schedule-i/p/DooDesch/Reflash/) · [GitHub Releases](https://github.com/DooDesch-Mods/ScheduleOne-Reflash/releases)
 
+> 🕕 **Updates on Thunderstore:** To avoid flooding Thunderstore with small releases, I upload there at most once a day, so it can be a bit behind. If you want the newest version right away, get it from [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2879) or [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Reflash/releases/latest).
+
 📖 **Documentation:** [docs.doodesch.de/mods/reflash/](https://docs.doodesch.de/mods/reflash/)
 
 > The seven apps on the in game phone, rebuilt as web pages and served to the phone in your pocket. Open
