@@ -6,6 +6,8 @@
 >
 > - **Sideload:** [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2360) · [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Sideload/releases/latest)
 
+> 🕕 **Updates on Thunderstore:** To avoid flooding Thunderstore with small releases, I upload there at most once a day, so it can be a bit behind. If you want the newest version right away, get it from [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2879) or [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Reflash/releases/latest).
+
 The seven apps on the in game phone, rebuilt as web pages and served to the phone in your pocket. Open
 Connect, scan the code, and messages, the map, deliveries, products, dealers, contacts and the journal are on
 a second screen - same save, same moment, while the game keeps the whole monitor.
